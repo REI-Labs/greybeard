@@ -193,8 +193,11 @@ streak (benign skips prove nothing about the model path).
 
 #### Guardrails
 
-Deploy is GitOps: CI (`.github/workflows/ci.yml`) tests every PR and pushes a
-sha7 image to ECR from main; deploying is a tag bump in the
+Deploy is GitOps: CI (`.github/workflows/ci.yml`) tests every PR; a `master`
+push builds amd64 and arm64 images and publishes them to GHCR as the sha7 and
+`edge` tags, and the `mirror-ecr` job copies the sha7 image into Amazon ECR
+when the repo variables `AWS_ROLE_ARN` and `ECR_IMAGE` are set. Deploying is a
+tag bump in the
 `helm/tools/greybeard` chart in your infra repo, which ArgoCD rolls out. The
 chart also ships the ServiceMonitor for /metrics and path-limits the
 internet-facing ingress to `/webhook` + `/health`.
